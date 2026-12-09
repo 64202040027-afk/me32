@@ -1,0 +1,284 @@
+```html
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume - นายปภาวิชญ์ คลังทอง</title>
+<meta name="description" content="A blue-themed personal resume web page built with Bootstrap 5 and the Prompt font. Personal details sit in a left sidebar, and a top navbar scrolls to sections for about, experience, education, skills, projects and contact.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue-900:#0a3d7a;
+  --blue-700:#0b5ed7;
+  --blue-500:#2f8cff;
+  --blue-300:#8fc2ff;
+  --blue-100:#e7f1ff;
+  --blue-50:#f4f8ff;
+  --bs-primary:#0b5ed7;
+  --bs-primary-rgb:11,94,215;
+  --bs-link-color:#0b5ed7;
+  --bs-link-hover-color:#0a3d7a;
+  --bs-body-font-family:'Prompt',sans-serif;
+}
+body{font-family:'Prompt',sans-serif;background:var(--blue-50);color:#1d2b3a;}
+h1,h2,h3,h4,h5,h6{font-family:'Prompt',sans-serif;}
+section{scroll-margin-top:90px;}
+
+/* Navbar */
+.navbar{background:linear-gradient(90deg,var(--blue-900),var(--blue-700));box-shadow:0 .25rem 1rem rgba(10,61,122,.25);}
+.navbar-brand{font-weight:700;letter-spacing:.3px;}
+.navbar .nav-link{font-weight:500;color:rgba(255,255,255,.85);padding:.6rem .9rem;position:relative;}
+.navbar .nav-link:hover{color:#fff;}
+.navbar .nav-link.active{color:#fff;}
+.navbar .nav-link.active::after{content:"";position:absolute;left:.9rem;right:.9rem;bottom:.2rem;height:3px;border-radius:3px;background:var(--blue-300);}
+.navbar-toggler{border-color:rgba(255,255,255,.4);}
+.navbar-toggler-icon{filter:invert(1);}
+
+/* Sidebar (personal details) */
+.sidebar{background:linear-gradient(160deg,var(--blue-900) 0%,var(--blue-700) 60%,var(--blue-500) 100%);color:#fff;border-radius:1.25rem;padding:2rem 1.5rem;position:sticky;top:100px;box-shadow:0 1rem 2rem rgba(11,94,215,.25);overflow:hidden;}
+.sidebar::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07);top:-120px;right:-120px;}
+.avatar{width:140px;height:140px;border-radius:50%;background:#fff;color:var(--blue-700);display:flex;align-items:center;justify-content:center;font-size:2.8rem;font-weight:700;border:5px solid rgba(255,255,255,.3);margin:0 auto;object-fit:cover;}
+.sidebar .name{font-weight:700;font-size:1.35rem;margin-top:1rem;margin-bottom:0;}
+.sidebar .role{color:var(--blue-300);font-weight:500;}
+.sidebar .info-item{display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.9rem;font-size:.95rem;}
+.sidebar .info-item i{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;flex-shrink:0;}
+.sidebar .info-item a{color:#fff;text-decoration:none;word-break:break-all;}
+.sidebar .info-item a:hover{text-decoration:underline;}
+.sidebar .sub-title{font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue-300);font-weight:600;margin:1.5rem 0 .6rem;}
+.sidebar .chip{display:inline-block;background:rgba(255,255,255,.15);border-radius:999px;padding:.25rem .75rem;font-size:.82rem;margin:0 .3rem .4rem 0;}
+.sidebar .lang-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden;}
+.sidebar .lang-bar span{display:block;height:100%;background:#fff;border-radius:6px;}
+
+/* Content cards */
+.section-card{background:#fff;border:0;border-radius:1rem;box-shadow:0 .5rem 1.5rem rgba(11,94,215,.08);padding:2rem;margin-bottom:1.75rem;}
+.section-title{display:flex;align-items:center;gap:.75rem;color:var(--blue-900);font-weight:700;font-size:1.4rem;margin-bottom:1.5rem;}
+.section-title i{width:44px;height:44px;border-radius:12px;background:var(--blue-100);color:var(--blue-700);display:grid;place-items:center;font-size:1.25rem;}
+.sample-label{display:inline-block;font-size:.75rem;color:var(--blue-700);background:var(--blue-100);border-radius:999px;padding:.15rem .7rem;margin-bottom:1rem;}
+
+/* Timeline */
+.timeline{position:relative;padding-left:1.75rem;}
+.timeline::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--blue-100);}
+.timeline-item{position:relative;margin-bottom:1.75rem;}
+.timeline-item:last-child{margin-bottom:0;}
+.timeline-item::before{content:"";position:absolute;left:-1.75rem;top:.4rem;width:14px;height:14px;border-radius:50%;background:var(--blue-500);border:3px solid #fff;box-shadow:0 0 0 2px var(--blue-100);}
+.timeline-item .date{font-size:.85rem;color:var(--blue-700);font-weight:600;}
+.timeline-item h5{font-weight:600;margin:.2rem 0 0;color:var(--blue-900);}
+.timeline-item .org{color:#5b6b7d;font-size:.95rem;}
+.timeline-item ul{padding-left:1.1rem;margin:.5rem 0 0;color:#3c4b5c;}
+
+/* Skills */
+.badge-soft{background:var(--blue-100);color:var(--blue-700);font-weight:500;border-radius:999px;padding:.4rem .9rem;margin:0 .35rem .6rem 0;display:inline-block;font-size:.9rem;}
+.skill-label{display:flex;justify-content:space-between;font-weight:500;font-size:.95rem;margin-bottom:.3rem;}
+.skill-bar{height:8px;border-radius:8px;background:var(--blue-100);overflow:hidden;margin-bottom:1.1rem;}
+.skill-bar span{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--blue-500),var(--blue-700));}
+
+/* Projects */
+.project-card{border:0;border-radius:1rem;overflow:hidden;box-shadow:0 .5rem 1.5rem rgba(11,94,215,.08);transition:transform .2s,box-shadow .2s;height:100%;background:#fff;}
+.project-card:hover{transform:translateY(-4px);box-shadow:0 1rem 2rem rgba(11,94,215,.18);}
+.project-thumb{height:150px;background:linear-gradient(135deg,var(--blue-500),var(--blue-900));display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.8rem;}
+.project-card .card-body{padding:1.25rem 1.4rem 1.5rem;}
+.project-card h5{font-weight:600;color:var(--blue-900);}
+.project-card .tag{font-size:.78rem;background:var(--blue-100);color:var(--blue-700);border-radius:6px;padding:.15rem .55rem;margin:0 .25rem .3rem 0;display:inline-block;}
+
+/* Contact */
+.contact-box{background:linear-gradient(135deg,var(--blue-900),var(--blue-700));color:#fff;border-radius:1rem;padding:2rem;}
+.contact-box a{color:#fff;text-decoration:none;}
+.contact-box a:hover{text-decoration:underline;}
+.contact-box .btn-light{color:var(--blue-700);font-weight:600;}
+
+@media (max-width:991.98px){
+  .sidebar{position:static;margin-bottom:1.75rem;}
+}
+@media (max-width:575.98px){
+  .section-card{padding:1.4rem;}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
+  <div class="container-xxl">
+    <a class="navbar-brand text-white" href="#top"><i class="bi bi-person-badge me-2"></i>My Resume</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#about">เกี่ยวกับฉัน</a></li>
+        <li class="nav-item"><a class="nav-link" href="#experience">ประสบการณ์</a></li>
+        <li class="nav-item"><a class="nav-link" href="#education">การศึกษา</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">ทักษะ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">ผลงาน</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">ติดต่อ</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-xxl py-4 px-3 px-md-4" id="top">
+  <div class="row g-4">
+
+    <!-- Left: personal details -->
+    <aside class="col-lg-4 col-xl-3">
+      <div class="sidebar">
+        <img class="avatar" src="841124045_1638875831037830_8046312696128443414_n.jpg" alt="รูปโปรไฟล์ นายปภาวิชญ์ คลังทอง">
+        <div class="text-center">
+          <h1 class="name">นายปภาวิชญ์ คลังทอง</h1>
+          <p class="role mb-0">Frontend Developer</p>
+        </div>
+
+        <div class="sub-title">ข้อมูลส่วนตัว</div>
+        <div class="info-item"><i class="bi bi-envelope"></i><div><small class="d-block opacity-75">อีเมล</small><a href="mailto:paprawit142549@gmail.com">paprawit142549@gmail.com</a></div></div>
+        <div class="info-item"><i class="bi bi-telephone"></i><div><small class="d-block opacity-75">โทรศัพท์</small><a href="tel:+66902712392">090-271-2392</a></div></div>
+        <div class="info-item"><i class="bi bi-geo-alt"></i><div><small class="d-block opacity-75">ที่อยู่</small><span>45/1 หมู่ 9 อ.บัวใหญ่ จ.ครราชสีมา</span></div></div>
+        <div class="info-item"><i class="bi bi-globe"></i><div><small class="d-block opacity-75">Discord</small><a href="https://discord.gg/SUKSe3CzSQ" target="_blank" rel="noopener">discord.gg/SUKSe3CzSQ</a></div></div>
+        <div class="info-item"><i class="bi bi-facebook"></i><div><small class="d-block opacity-75">Facebook</small><a href="https://www.facebook.com/papawit.khangthong" target="_blank" rel="noopener">Facebook</a></div></div>
+
+        <div class="sub-title">ภาษา</div>
+        <div class="mb-2 d-flex justify-content-between small"><span>ไทย</span><span>เจ้าของภาษา</span></div>
+        <div class="lang-bar mb-3"><span style="width:100%"></span></div>
+        <div class="mb-2 d-flex justify-content-between small"><span>English</span><span>ระดับดี</span></div>
+        <div class="lang-bar"><span style="width:78%"></span></div>
+
+        <div class="sub-title">ความสนใจ</div>
+        <span class="chip">ถ่ายภาพ</span><span class="chip">อ่านหนังสือ</span><span class="chip">ปั่นจักรยาน</span><span class="chip">Open Source</span>
+      </div>
+    </aside>
+
+    <!-- Right: resume sections -->
+    <main class="col-lg-8 col-xl-9">
+
+      <section id="about" class="section-card">
+        <span class="sample-label">ข้อมูลตัวอย่าง: แก้ไขเป็นข้อมูลของคุณ</span>
+        <h2 class="section-title"><i class="bi bi-person"></i>เกี่ยวกับฉัน</h2>
+        <p class="mb-0 lh-lg text-secondary">
+          Frontend Developer ที่มีประสบการณ์กว่า 3 ปี ในการพัฒนาเว็บแอปพลิเคชันด้วย React และ Bootstrap
+          หลงใหลในการออกแบบประสบการณ์ผู้ใช้ที่เรียบง่ายและใช้งานได้จริง พร้อมเรียนรู้เทคโนโลยีใหม่ ๆ และทำงานร่วมกับทีมอย่างมีประสิทธิภาพ
+        </p>
+      </section>
+
+      <section id="experience" class="section-card">
+        <h2 class="section-title"><i class="bi bi-briefcase"></i>ประสบการณ์ทำงาน</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="date">2023 - ปัจจุบัน</div>
+            <h5>Frontend Developer</h5>
+            <div class="org">บริษัท ตัวอย่าง จำกัด</div>
+            <ul>
+              <li>พัฒนาและดูแลเว็บแอปพลิเคชันสำหรับลูกค้าองค์กรกว่า 10 ราย</li>
+              <li>ปรับปรุงความเร็วในการโหลดหน้าเว็บให้เร็วขึ้นกว่า 40%</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <div class="date">2021 - 2023</div>
+            <h5>Junior Web Developer</h5>
+            <div class="org">บริษัท ตัวอย่าง อีคอมเมิร์ซ จำกัด</div>
+            <ul>
+              <li>พัฒนาหน้าเว็บและระบบจัดการสินค้าด้วย HTML, CSS และ JavaScript</li>
+              <li>ทำงานร่วมกับทีม Design เพื่อพัฒนาระบบ UI Component</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="education" class="section-card">
+        <h2 class="section-title"><i class="bi bi-mortarboard"></i>การศึกษา</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="date">2017 - 2021</div>
+            <h5>วิทยาศาสตรบัณฑิต สาขาวิทยาการคอมพิวเตอร์</h5>
+            <div class="org">มหาวิทยาลัย ตัวอย่าง</div>
+            <ul><li>เกียรตินิยมอันดับสอง</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="section-card">
+        <h2 class="section-title"><i class="bi bi-lightning-charge"></i>ทักษะ</h2>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <h6 class="fw-semibold text-uppercase small text-secondary mb-3">ทักษะหลัก</h6>
+            <div class="skill-label"><span>HTML / CSS / Bootstrap</span><span>90%</span></div>
+            <div class="skill-bar"><span style="width:90%"></span></div>
+            <div class="skill-label"><span>JavaScript / TypeScript</span><span>85%</span></div>
+            <div class="skill-bar"><span style="width:85%"></span></div>
+            <div class="skill-label"><span>React</span><span>80%</span></div>
+            <div class="skill-bar"><span style="width:80%"></span></div>
+          </div>
+          <div class="col-md-6">
+            <h6 class="fw-semibold text-uppercase small text-secondary mb-3">เครื่องมือ & เทคโนโลยี</h6>
+            <span class="badge-soft">Git</span><span class="badge-soft">Figma</span><span class="badge-soft">Node.js</span>
+            <span class="badge-soft">REST API</span><span class="badge-soft">Vite</span><span class="badge-soft">Tailwind CSS</span>
+            <span class="badge-soft">Responsive Design</span><span class="badge-soft">Agile / Scrum</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section-card">
+        <h2 class="section-title"><i class="bi bi-collection"></i>ผลงานเด่น</h2>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <article class="project-card">
+              <div class="project-thumb"><i class="bi bi-cart3"></i></div>
+              <div class="card-body">
+                <h5>ระบบร้านค้าออนไลน์</h5>
+                <p class="small text-secondary mb-2">เว็บร้านค้าพร้อมระบบตะกร้าสินค้า ชำระเงิน และแดชบอร์ดผู้ขาย</p>
+                <span class="tag">React</span><span class="tag">Bootstrap 5</span><span class="tag">REST API</span>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="project-card">
+              <div class="project-thumb"><i class="bi bi-calendar2-check"></i></div>
+              <div class="card-body">
+                <h5>แอปจองคิวออนไลน์</h5>
+                <p class="small text-secondary mb-2">ระบบจองคิวและแจ้งเตือนสำหรับคลินิกขนาดเล็ก ใช้งานได้บนมือถือ</p>
+                <span class="tag">TypeScript</span><span class="tag">Responsive</span><span class="tag">Figma</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section-card">
+        <h2 class="section-title"><i class="bi bi-chat-dots"></i>ติดต่อ</h2>
+        <div class="contact-box">
+          <h4 class="fw-bold mb-2">สนใจร่วมงานกับฉัน?</h4>
+          <p class="mb-4 opacity-75">ติดต่อได้ทางอีเมลหรือโทรศัพท์ ยินดีพูดคุยทุกโอกาส</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a class="btn btn-light" href="mailto:paprawit142549@gmail.com"><i class="bi bi-envelope me-1"></i>ส่งอีเมล</a>
+            <a class="btn btn-outline-light" href="tel:+66902712392"><i class="bi bi-telephone me-1"></i>โทรหา</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="text-center text-secondary small py-3">
+        &copy; <span id="year"></span> นายปภาวิชญ์ คลังทอง. All rights reserved.
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // Close the mobile menu after picking a section
+  document.querySelectorAll('#navMenu .nav-link').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var menu = document.getElementById('navMenu');
+      if (menu.classList.contains('show')) {
+        bootstrap.Collapse.getOrCreateInstance(menu).hide();
+      }
+    });
+  });
+</script>
+</body>
+</html>
+```
+
+นี่คือโค้ด HTML ทั้งหมดครับ คัดลอกไปวางในไฟล์ `index.html` ได้เลย ไฟล์เดียวกันนี้ได้ส่งให้ไปแล้วด้วย
